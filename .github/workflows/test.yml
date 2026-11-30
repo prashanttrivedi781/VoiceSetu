@@ -10,6 +10,9 @@ jobs:
           node-version: '20'
       - run: node --test engine.test.js
       - run: node --check app.js
+      - run: node --check upgrade.js
+      - run: node --check server.js
       - run: docker compose up -d --build
       - run: curl --retry 10 --retry-connrefused --retry-delay 2 -fsS http://localhost:8080/ | grep VoiceSetu
+      - run: curl -fsS http://localhost:8080/api/status | grep '"speech":false'
       - run: docker compose down
