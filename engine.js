@@ -1,0 +1,12 @@
+(function(root){
+const categories=[
+{id:"road",names:["Pothole","सड़क का गड्ढा","रस्त्यावरील खड्डा"],re:/pothole|khadda|khadde|गड्ढ|खड्ड|road damage|broken road/i,department:"BMC Roads Department"},
+{id:"light",names:["Streetlight","स्ट्रीट लाइट","पथदिवा"],re:/street\s*light|streetlight|स्ट्रीट|पथदिव|बत्ती|दिवा|light band/i,department:"BMC ward office / streetlighting authority"},
+{id:"waste",names:["Garbage","कचरा","कचरा"],re:/garbage|waste|kachra|कचर/i,department:"BMC Solid Waste Management"},
+{id:"water",names:["Water supply","पानी की समस्या","पाणीपुरवठा"],re:/water|paani|pani|पानी|पाणी/i,department:"BMC Hydraulic Engineer / ward office"},
+{id:"ration",names:["Ration card","राशन कार्ड","रेशन कार्ड"],re:/ration|rashan|राशन|रेशन/i,department:"Maharashtra Food, Civil Supplies and Consumer Protection Department"}];
+function classify(t){return categories.find(c=>c.re.test(t))||null}
+function route(c,city){if(!c)return null;if(c.id==="ration"&&/maharashtra|महाराष्ट्र|mumbai|मुंबई|pune|पुणे|thane|ठाणे/i.test(city))return {department:c.department,url:"https://grievances.maharashtra.gov.in/",portal:"Maharashtra grievance portal",note:"Confirm the correct food supply office on the portal."};if(c.id!=="ration"&&/mumbai|bombay|मुंबई|मुम्बई/i.test(city)&&!/navi|नवी|thane|ठाणे/i.test(city))return {department:c.department,url:"https://portal.mcgm.gov.in/",portal:"BMC official website",note:"Suggested authority; verify ward and asset ownership before filing."};return null}
+function draft(s,lang){const c=categories.find(x=>x.id===s.category);const i={en:0,hi:1,mr:2}[lang]||0;const n=c?c.names[i]:s.category;const d=s.duration;return lang==="hi"?("विषय: "+n+" की शिकायत\nस्थान: "+s.location+" ("+s.city+")\nसमस्या: "+s.issue+"\nअवधि: "+d+"\nकृपया समस्या की जाँच करके उचित कार्रवाई करें।"):lang==="mr"?("विषय: "+n+" बाबत तक्रार\nठिकाण: "+s.location+" ("+s.city+")\nसमस्या: "+s.issue+"\nकालावधी: "+d+"\nकृपया तपासणी करून योग्य कार्यवाही करावी."):("Subject: "+n+" grievance\nLocation: "+s.location+" ("+s.city+")\nReported issue: "+s.issue+"\nDuration: "+d+"\nPlease investigate and take appropriate action.")}
+const api={categories,classify,route,draft};if(typeof module!=="undefined")module.exports=api;else root.Engine=api;
+})(globalThis);
