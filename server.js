@@ -4,7 +4,7 @@ const key=process.env.SARVAM_API_KEY||'', gem=process.env.GEMINI_API_KEY||'';
 const port=Number(process.env.PORT||8080);
 const has=k=>!!k&&!/^(your_|replace|placeholder)/i.test(k);
 const locales={en:'en-IN',hi:'hi-IN',mr:'mr-IN'};
-const sources={bmc:'https://portal.mcgm.gov.in/irj/portal/anonymous/qlCLCComp',maha:'https://grievances.maharashtra.gov.in/en/citizens/login'};
+const sources={bmc:'https://portal.mcgm.gov.in/irj/portal/anonymous/qlCLCComp',maha:'https://rcms.mahafood.gov.in/'};
 const types={'/':'text/html; charset=utf-8','/index.html':'text/html; charset=utf-8','/app.js':'text/javascript; charset=utf-8','/engine.js':'text/javascript; charset=utf-8','/upgrade.js':'text/javascript; charset=utf-8'};
 function send(res,status,data){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(data))}
 async function body(req,max=3000000){let chunks=[],n=0;for await(const c of req){n+=c.length;if(n>max)throw Error('Request too large');chunks.push(c)}return Buffer.concat(chunks)}
