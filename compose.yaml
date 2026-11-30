@@ -2,4 +2,8 @@ services:
   voicesetu:
     build: .
     ports:
-      - "8080:80"
+      - "8080:8080"
+    environment:
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
